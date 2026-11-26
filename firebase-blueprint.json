@@ -1,0 +1,512 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Household user account and expiry/low-stock alert preferences",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "role": {
+          "type": "string",
+          "enum": ["Household", "Shared Apartment", "Hostel", "Restaurant"]
+        },
+        "householdSize": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "maxLength": 8
+        },
+        "expiryWarningDays": {
+          "type": "number"
+        },
+        "lowStockThreshold": {
+          "type": "number"
+        },
+        "notifyOnDayOfExpiry": {
+          "type": "boolean"
+        },
+        "browserNotificationsEnabled": {
+          "type": "boolean"
+        },
+        "avatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": ["userId", "name", "email", "role", "householdSize", "currency", "expiryWarningDays"]
+    },
+    "GroceryMaster": {
+      "title": "GroceryMaster",
+      "description": "Reusable grocery product template avoiding duplicate manual entry",
+      "type": "object",
+      "properties": {
+        "groceryId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "groceryName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "normalizedName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "defaultStorageType": {
+          "type": "string",
+          "enum": ["Refrigerator", "Freezer", "Cupboard / Pantry", "Countertop"]
+        },
+        "defaultShelfLifeDays": {
+          "type": "number"
+        },
+        "lowStockThreshold": {
+          "type": "number"
+        },
+        "defaultPrice": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "required": ["groceryId", "userId", "groceryName", "normalizedName", "category", "unit", "defaultStorageType", "defaultShelfLifeDays"]
+    },
+    "FreshnessRule": {
+      "title": "FreshnessRule",
+      "description": "Estimated shelf-life rule based on grocery item and storage condition",
+      "type": "object",
+      "properties": {
+        "ruleId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "groceryId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "groceryName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "storageType": {
+          "type": "string",
+          "enum": ["Refrigerator", "Freezer", "Cupboard / Pantry", "Countertop"]
+        },
+        "estimatedShelfLife": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": ["days", "weeks", "months"]
+        }
+      },
+      "required": ["ruleId", "userId", "groceryId", "storageType", "estimatedShelfLife", "unit"]
+    },
+    "InventoryBatch": {
+      "title": "InventoryBatch",
+      "description": "Batch-tracked grocery inventory item with confirmed or suggested expiry date",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "groceryId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "purchaseDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "expiryDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "expirySource": {
+          "type": "string",
+          "enum": ["manufacturer", "estimated"]
+        },
+        "price": {
+          "type": "number"
+        },
+        "storageLocation": {
+          "type": "string",
+          "enum": ["Refrigerator", "Freezer", "Cupboard / Pantry", "Countertop"]
+        },
+        "lowStockThreshold": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "consumed", "wasted"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        }
+      },
+      "required": ["id", "userId", "name", "category", "quantity", "unit", "purchaseDate", "expiryDate", "storageLocation", "status"]
+    },
+    "PurchaseLog": {
+      "title": "PurchaseLog",
+      "description": "Audit record of grocery purchases added to inventory",
+      "type": "object",
+      "properties": {
+        "purchaseId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "groceryId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "inventoryId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "groceryName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "purchasedQuantity": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "purchaseDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "expiryDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "storageType": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "price": {
+          "type": "number"
+        }
+      },
+      "required": ["purchaseId", "userId", "groceryName", "purchasedQuantity", "unit", "purchaseDate"]
+    },
+    "ConsumptionLog": {
+      "title": "ConsumptionLog",
+      "description": "Audit record of grocery consumption and remaining quantity calculations",
+      "type": "object",
+      "properties": {
+        "logId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "inventoryId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "groceryName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "previousQuantity": {
+          "type": "number"
+        },
+        "consumedQuantity": {
+          "type": "number"
+        },
+        "newlyPurchasedQuantity": {
+          "type": "number"
+        },
+        "remainingQuantity": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "consumedDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        }
+      },
+      "required": ["logId", "userId", "inventoryId", "groceryName", "consumedQuantity", "remainingQuantity", "unit", "consumedDate"]
+    },
+    "NotificationRecord": {
+      "title": "NotificationRecord",
+      "description": "Scheduled expiry, expired, and low-stock alert notifications",
+      "type": "object",
+      "properties": {
+        "notificationId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "inventoryId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "itemName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "notificationType": {
+          "type": "string",
+          "enum": ["expiring_soon", "expired", "low_stock"]
+        },
+        "notificationDate": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "status": {
+          "type": "string",
+          "enum": ["unread", "read"]
+        },
+        "dedupKey": {
+          "type": "string",
+          "maxLength": 180
+        }
+      },
+      "required": ["notificationId", "userId", "message", "notificationType", "notificationDate", "status", "dedupKey"]
+    },
+    "WasteRecord": {
+      "title": "WasteRecord",
+      "description": "Recorded food wastage events used for spoilage and monetary loss analytics",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "itemName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "Spoiled / Rotten",
+            "Past Expiry Date",
+            "Leftover Neglected",
+            "Bad Smell / Taste",
+            "Over-purchased",
+            "Other"
+          ]
+        },
+        "estimatedValue": {
+          "type": "number"
+        },
+        "wastedDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        }
+      },
+      "required": ["id", "userId", "itemName", "category", "quantity", "unit", "reason", "estimatedValue", "wastedDate"]
+    },
+    "HouseholdMember": {
+      "title": "HouseholdMember",
+      "description": "Household member profile and email alert subscription status",
+      "type": "object",
+      "properties": {
+        "memberId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "relation": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "receiveExpiryAlerts": {
+          "type": "boolean"
+        },
+        "addedDate": {
+          "type": "string",
+          "maxLength": 30
+        }
+      },
+      "required": ["memberId", "userId", "name", "email", "receiveExpiryAlerts", "addedDate"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and notification threshold settings"
+    },
+    "/users/{userId}/household_members/{memberId}": {
+      "schema": { "$ref": "#/entities/HouseholdMember" },
+      "description": "Household member emails receiving expiry alert notifications"
+    },
+    "/users/{userId}/grocery_master/{groceryId}": {
+      "schema": { "$ref": "#/entities/GroceryMaster" },
+      "description": "User-scoped reusable grocery master catalog"
+    },
+    "/users/{userId}/freshness_rules/{ruleId}": {
+      "schema": { "$ref": "#/entities/FreshnessRule" },
+      "description": "User-scoped shelf-life suggestion rules per grocery and storage condition"
+    },
+    "/users/{userId}/inventory/{inventoryId}": {
+      "schema": { "$ref": "#/entities/InventoryBatch" },
+      "description": "User-scoped grocery inventory batches"
+    },
+    "/users/{userId}/purchase_log/{purchaseId}": {
+      "schema": { "$ref": "#/entities/PurchaseLog" },
+      "description": "User-scoped purchase history log"
+    },
+    "/users/{userId}/consumption_log/{logId}": {
+      "schema": { "$ref": "#/entities/ConsumptionLog" },
+      "description": "User-scoped consumption and quantity adjustment log"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationRecord" },
+      "description": "User-scoped scheduled notifications with read/unread state"
+    },
+    "/users/{userId}/waste_records/{wasteId}": {
+      "schema": { "$ref": "#/entities/WasteRecord" },
+      "description": "User-scoped food waste records for waste analytics"
+    }
+  }
+}

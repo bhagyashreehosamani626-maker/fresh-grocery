@@ -1,0 +1,11 @@
+{
+  "name": "FreshTrack - Food Expiry & Waste Reduction System",
+  "description": "Smart food inventory management, automated expiry tracking, recipe recommendations for expiring items, waste analytics, and duplicate-checking shopping list.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
